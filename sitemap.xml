@@ -24,4 +24,8 @@
     <loc>https://quickcloset.co.za/privacy.html</loc>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://quickcloset.co.za/policies.html</loc>
+    <priority>0.3</priority>
+  </url>
 </urlset>
