@@ -122,9 +122,9 @@
 <span class="doc-eyebrow">Blog</span>
 <h1>QuickCloset Blog</h1>
 <p style="font-size:15.5px;color:var(--text-2);line-height:1.7;margin:0 0 32px;">Guides on wardrobes, outfits, and style — from the team building QuickCloset.</p>
-<div id="blog-list">
-  <p class="blog-empty">Loading…</p>
-</div>
+<div id="blog-list"><!-- BLOG-LIST:START -->
+<p class="blog-empty">Nothing published yet — check back soon.</p>
+<!-- BLOG-LIST:END --></div>
 </main>
 
 <footer>
@@ -145,6 +145,9 @@
 <script>
   var SUPABASE_URL = 'https://wyrvlotqsqztmatpwvih.supabase.co';
   var SUPABASE_ANON_KEY = 'sb_publishable_y0QJd5N8GlKUX_EszjwFfA_ilIDpdl-';
+  // Posts that already have their own page (written by scripts/build-blog.mjs). A post published
+  // since the last build falls back to post.html?slug= until the next build.
+  var BUILT_SLUGS = /* BUILT-SLUGS:START */[]/* BUILT-SLUGS:END */;
 
   function escapeHtml(s) {
     var div = document.createElement('div');
@@ -169,7 +172,7 @@
         return;
       }
       list.innerHTML = posts.map(function (p) {
-        return '<a class="blog-card" href="/blog/post.html?slug=' + encodeURIComponent(p.slug) + '">' +
+        return '<a class="blog-card" href="' + (BUILT_SLUGS.indexOf(p.slug) >= 0 ? '/blog/' + p.slug + '/' : '/blog/post.html?slug=' + encodeURIComponent(p.slug)) + '">' +
           '<div class="blog-card-date">' + fmtDate(p.published_at) + '</div>' +
           '<div class="blog-card-title">' + escapeHtml(p.title) + '</div>' +
           (p.excerpt ? '<div class="blog-card-excerpt">' + escapeHtml(p.excerpt) + '</div>' : '') +
@@ -177,6 +180,8 @@
       }).join('');
     })
     .catch(function () {
+      // Keep the list already written into the page, if there is one.
+      if (BUILT_SLUGS.length) return;
       document.getElementById('blog-list').innerHTML = '<p class="blog-empty">Could not load posts right now — try again shortly.</p>';
     });
 </script>
