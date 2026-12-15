@@ -912,6 +912,18 @@
 <script>
   var SUPABASE_URL = 'https://wyrvlotqsqztmatpwvih.supabase.co';
   var SUPABASE_ANON_KEY = 'sb_publishable_y0QJd5N8GlKUX_EszjwFfA_ilIDpdl-';
+  // The admin portal works only on the live domain. On a preview link, local
+  // copy or any other host it shows a notice and makes no network requests (QCB-32).
+  var IS_LIVE_HOST = window.location.hostname === 'quickcloset.co.za';
+  if (!IS_LIVE_HOST) {
+    window.fetch = function () { return Promise.reject(new Error('Admin is disabled off quickcloset.co.za')); };
+    document.body.innerHTML =
+      '<div id="preview-admin-off" style="max-width:520px;margin:15vh auto;padding:32px;border-radius:16px;' +
+      'background:var(--surface);color:var(--text);border:1px solid var(--border);text-align:center;font-size:16px;line-height:1.5;">' +
+      '<h1 style="font-size:22px;margin-bottom:10px;">Preview copy: admin disabled</h1>' +
+      '<p>The admin portal only works on the live site: ' +
+      '<a href="https://quickcloset.co.za/admin.html" style="color:var(--text);">quickcloset.co.za/admin.html</a></p></div>';
+  }
   var accessToken = null;
   var refreshToken = null;
   var tokenExpiresAt = 0; // epoch ms
@@ -955,6 +967,7 @@
   var LINK_ERROR = parseLinkError();
 
   (function () {
+    if (!IS_LIVE_HOST) return;
     if (LINK_ERROR) {
       // Arrived from an expired / already-used reset link: say so and offer a fresh one.
       showPanel('forgot-panel');
