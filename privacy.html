@@ -129,7 +129,7 @@
 
 <p><strong>Account information.</strong> Username, email address, full name, avatar photo, and bio, if you choose to add them.</p>
 
-<p><strong>Body and style information (optional).</strong> If you use the sizing or AI Stylist features, we store measurements (height, chest, waist, hip), clothing sizes, body shape, and style preferences you provide. If you submit a reference photo for color analysis, we derive and store a color season, undertone, and general skin-tone value from it, along with your style notes.</p>
+<p><strong>Body and style information (optional).</strong> If you use the sizing or Style Inspo features, we store measurements (height, chest, waist, hip), clothing sizes, body shape, and style preferences you provide. If you submit a reference photo for color analysis, we derive and store a color season, undertone, and general skin-tone value from it, along with your style notes.</p>
 
 <p><strong>Closet photos.</strong> Photos of clothing items you catalog, with backgrounds optionally removed. These are stored so you can view and organize your closet, and — only if you choose to list an item for sale — shown to potential buyers.</p>
 
@@ -141,7 +141,7 @@
 
 <p><strong>Marketplace and transaction data.</strong> Listings you create, orders you place or receive, wallet balance and transaction history, and any dispute you file or are named in (including the reason and resolution).</p>
 
-<p><strong>Device and usage information.</strong> A push-notification token (if you allow notifications), and which features you use (e.g. AI Stylist, Find in Closet) so we can tell if the app is actually useful, not to build an ad profile.</p>
+<p><strong>Device and usage information.</strong> A push-notification token (if you allow notifications), and which features you use (e.g. Style Inspo, Find in My Closet) so we can tell if the app is actually useful, not to build an ad profile.</p>
 
 <p><strong>Waitlist signups.</strong> If you join the waitlist before creating an account, we store only your email address.</p>
 
@@ -150,7 +150,7 @@
 
 <h2>3. How We Use Your Information</h2>
 <ul>
-  <li>To run the core features you're using: cataloging, outfit planning, AI styling, weather suggestions, and the marketplace.</li>
+  <li>To run the core features you're using: cataloging, outfit planning, AI outfit suggestions (Style Inspo), weather suggestions, and the marketplace.</li>
   <li>To process payments, courier bookings, and payouts for marketplace transactions.</li>
   <li>To send you transactional emails and notifications (e.g. order confirmed, item delivered) related to your own activity.</li>
   <li>To investigate and resolve disputes between buyers and sellers.</li>
@@ -167,7 +167,7 @@
     <tr><td>Supabase</td><td>All account, closet, and transaction data</td><td>Hosts our database, authentication, and file storage</td></tr>
     <tr><td>Peach Payments</td><td>Payment details, bank account for payouts</td><td>Processes checkout and seller payouts</td></tr>
     <tr><td>PUDO (The Courier Guy)</td><td>Locker pickup point or delivery address, phone number</td><td>Books and tracks courier collection/delivery</td></tr>
-    <tr><td>Groq</td><td>Closet photos, style questions (AI Stylist / Find in Closet only)</td><td>Powers AI outfit suggestions and photo matching</td></tr>
+    <tr><td>Groq</td><td>Photos of items you add to your closet; your closet item details, the occasion, weather, style notes and (if you've added it) your age when you use Style Inspo; inspiration photos for Find in My Closet; style reference photos you choose to add; and photos of items you list for sale</td><td>Our AI provider: fills in item details when you add a piece, suggests outfits (Style Inspo), matches photos to your closet (Find in My Closet), reads your style from reference photos, and screens listing photos for safety</td></tr>
     <tr><td>remove.bg / Hugging Face</td><td>The specific photo being processed</td><td>Removes the background from a closet item photo</td></tr>
     <tr><td>OpenWeatherMap</td><td>City name / coordinates</td><td>Weather-based outfit suggestions</td></tr>
     <tr><td>Brevo</td><td>Email address, order details (for transactional emails only)</td><td>Sends order/delivery confirmation emails and, if you're on the waitlist, occasional updates about testing/launch</td></tr>
