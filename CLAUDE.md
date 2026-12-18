@@ -2,17 +2,23 @@
 
 This is the live marketing site (`quickcloset.co.za`) and admin portal (`admin.html`), deployed via GitHub Actions to Pages on every push to `main`. It is a separate repo from the QuickCloset app (`Quickcloset/quickcloset`) — don't confuse the two.
 
-## Light/dark mode — check both, every time
+## Light only — no dark mode on the public site
 
-The site supports light and dark rendering via CSS custom properties defined in `index.html`'s `<style>` block: a base `:root { --sand: ...; --ink: ...; ... }`, a `@media (prefers-color-scheme: dark) { :root { ... } }` override, and `:root[data-theme="dark"]` / `:root[data-theme="light"]` overrides for the in-page toggle. Several variables (`--sand`, `--surface`, `--text`, etc.) intentionally flip value between light and dark mode; others (`--sage`, `--ink`) stay dark/muted in both themes on purpose.
+**Decision (Adele, 18 Dec 2026: "Match the app"; QCB-47 home page, QCB-49 other pages):** the public site is light only, like the app (the app's `app.json` sets `userInterfaceStyle: "light"` and `constants/theme.ts` has no dark theme). Every public page (`index.html`, `about/`, `founder/`, `blog/index.html`, `blog/post.html` and the post pages built from it, `terms.html`, `privacy.html`, `policies.html`) carries `<meta name="color-scheme" content="light" />` and has **no** `@media (prefers-color-scheme: dark)` or `[data-theme="dark"]` overrides. Don't add them back.
 
-**Real incident (2026-08-29):** the "problem" section and the footer both sit on a permanently-dark photo/ink backdrop — same look in both themes, by design. But their text/border colors were set to `var(--sand)`, whose *other* job is the page background — which correctly flips to near-black in dark mode. Result: in dark mode, the text and the backdrop it sat on collapsed to the same near-black color, making headings and footer text invisible. It looked fine in light mode, so it shipped unnoticed until a user's friend opened the site in a browser set to dark mode. Fixed by introducing `--on-dark`, a fixed light value defined once in the base `:root` and never overridden — used only where text/borders sit on a permanently-dark section, instead of reusing a theme-reactive variable for a role it wasn't designed for.
+**Colours** are the app's light palette from `constants/theme.ts`: background `#F1E9DC`, surface `#FBF7F0`, surfaceAlt `#E6DCC8` (footer), sage `#7C9468` (fills only), sage tint `#E4EBDC`, text `#33291F`, secondary text `#6F6152`, border `#DDD0BB`, text on sage `#0D0D0D`.
 
-**Rule going forward:** before treating any CSS color change as done —
-1. Know which existing variable you're reusing actually does, in both themes. Check its value in the base `:root`, the `@media (prefers-color-scheme: dark)` block, and both `[data-theme]` blocks — don't assume a variable named for its typical role (e.g. "sand" = light cream) holds that role in *every* mode.
-2. If a section is deliberately single-treatment (a fixed dark photo backdrop, for example) and must look the same regardless of site theme, its text/border colors need a **fixed, non-flipping variable** (like `--on-dark`), not a theme-reactive one repurposed for a different job.
-3. Actually render the change in dark mode before calling it done — toggle the OS/browser dark mode (or Chrome DevTools' Rendering tab → "Emulate CSS media feature prefers-color-scheme") and eyeball contrast on every section touched. A `tsc`/lint pass or "it renders" is not the same as "it's legible in both themes."
-4. This applies to `index.html` and `admin.html` both — `admin.html` uses the same variable system.
+**Contrast rules (WCAG AA), from the home redesign:**
+1. Sage `#7C9468` is only 2.8:1 as text on sand. Small sage text (eyebrows, links, success messages) uses the darker sage `#4A5E3A` (`--sage-deep` on the subpages, `--qc-sage-text` on the home page).
+2. Text on a sage fill (buttons, the nav CTA, the statement band) is `#0D0D0D`, never white or `#FBF7F0` (3.1:1).
+3. The app's muted `#A69885` is never used for text (2.3:1). Use `#6F6152`, or `#33291F` on surfaceAlt (`#6F6152` is 4.4:1 there).
+4. Error text uses `#9E4430`, not the app's `#B5533C` (4.1:1 on sand).
+
+**Before calling a colour change done:** render the page at desktop and phone width and check contrast, and render it once with the device set to dark mode to confirm it still shows the light page.
+
+**History (2026-08-29 incident, kept for the lesson):** when the site had a dark mode, footer and "problem" text reused `--sand`, which flipped to near-black in dark mode and made the text invisible on a permanently dark backdrop. The lesson still applies to any fixed-colour section: give its text a fixed colour, not a variable that has a different job elsewhere.
+
+`admin.html` is separate: it is not part of this decision, was not changed by QCB-49, and still has light and dark modes. For any colour change there, keep checking both: know what each variable holds in the base `:root`, the `prefers-color-scheme: dark` block and both `[data-theme]` blocks; give fixed-colour sections fixed variables (like `--on-dark`); and render the change in dark mode before calling it done.
 
 ## Integrations page — keep it in sync automatically, don't wait to be asked
 
