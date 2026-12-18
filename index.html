@@ -577,6 +577,8 @@ nav .nav-row { max-width: min(1240px, 92vw); }
 .v3-share p { color: var(--v2-mute); font-size: 15px; margin: 0 0 22px; }
 .v3-share .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .v3-share .v2-btn { min-height: 50px; font-size: 14.5px; padding: 0 22px; }
+.v3-share .v3-perk { display: inline-flex; align-items: center; gap: 8px; margin: -6px 0 22px; padding: 10px 16px; border-radius: 16px; text-align: left; background: rgba(169, 194, 145, 0.12); color: var(--v2-sage); font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+.v3-share .v3-perk span { font-size: 11px; }
 .v3-share .copied { min-height: 20px; margin: 12px 0 0; font-size: 13px; font-weight: 700; color: var(--v2-sage); }
 
 footer.sheet { margin-top: -34px; }
@@ -721,6 +723,7 @@ footer.sheet { margin-top: -34px; }
     <div class="v3-share v2-reveal" id="share">
       <h3 id="share-title">Know someone with a full closet and nothing to wear?</h3>
       <p id="share-sub">Send them QuickCloset.</p>
+      <p class="v3-perk" id="share-perk"><span aria-hidden="true">&#10022;</span> Once the app launches, inviting friends and family unlocks extra features.</p>
       <div class="row">
         <a class="v2-btn primary" id="share-whatsapp" href="https://wa.me/?text=Have%20a%20look%20at%20QuickCloset%3A%20your%20whole%20closet%20on%20your%20phone.%20Plan%20outfits%20and%20sell%20what%20you%20don%27t%20wear.%20Launching%20soon%20in%20South%20Africa.%20https%3A%2F%2Fquickcloset.co.za%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Send on WhatsApp</a>
         <button type="button" class="v2-btn ghost" id="share-native" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6h14v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
